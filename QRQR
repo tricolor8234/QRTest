@@ -1,0 +1,481 @@
+					
+ライブラリ	人気度（スター/フォーク）	ライセンス	メンテナンス状況・特徴	使いやすさ	備考
+ZXing (Zebra Crossing)	約33.5k stars、9.4k forks、1.7k watchers、4.5万超の他プロジェクトが利用	Apache License 2.0	多フォーマット（1D/2D）対応の読み書きライブラリ。2024年1月31日リリースの3.5.3が最新。リポジトリでは「保守モードのみ。主な開発は終了し、バグ修正やマイナー改善だけを受け付ける」と明示されており、アプリ版はAndroid 14では動作しない。	APIは豊富だが設定項目が多く、QRコード生成に必要な部分だけを使うには学習コストがある。	読み取り機能も必要な場合や既存プロジェクトで利用している場合に適しているが、新規プロジェクトで単純にQRコードを生成する目的なら重厚すぎる。
+Project Nayuki QR‑Code Generator (qrcodegen)	約6k stars、1.2k forks、116 watchers【108476270780542†L152-L383】	MIT License	ISO仕様を忠実に実装した純粋なQRコード生成ライブラリ。全40バージョンと4種類の誤り訂正レベルに対応し、数値や英数字を効率的にエンコードする。Java実装が基準で他言語へ移植されている。日本語（漢字モード）を自動的に使うなど高度な機能も備える。	依存ライブラリがなくコード量が約1000行と小さいため導入が容易。APIが直感的でドキュメントも豊富。	実装がシンプルで学習しやすく、生成に特化している。多機能なライブラリが不要な場合に最も扱いやすい。
+Okapi Barcode	約364 stars、102 forks、31 watchers	Apache License 2.0	多くの一次元バーコードに加えQRコードやSwiss QR Code、Micro QRなど50以上の規格に対応。積極的に更新されており、0.5.2（2025年頃）では構造化連結や日本郵便コードの修正など多数の改善が含まれる。	各シンボロジーに対応したクラスを生成し、レンダラーを選んで描画する仕組み。API設計は柔軟だがバリエーションが多く、シンプルな用途には若干複雑。	多数のバーコード規格を一括で扱いたい場合や、QRコード以外の符号も生成したい場合に有力。依存性は少なく、最近のJava (8+) に対応。
+QRGen	約1.5k stars、298 forks、72 watchers	Apache License 2.0	ZXingをラップしてシンプルなAPIを提供する生成専用ライブラリ。「QRCode.from(text).withSize(width,height).file()」のような簡潔なメソッドチェーンで画像を生成でき、Android向けbitmap()メソッドも用意されている。最新版は2022年11月のリリースで、以降は更新が少ない。	APIは非常に簡潔で、初心者でもすぐ使える。ZXing本体ほど多くの設定を考える必要がなく、短いコードで生成可能。	手軽にQRコードを生成したい場合に向いているが、内部でZXingに依存しているため長期保守には不安がある。
+Barcode4J	SourceForgeで公開。最近の更新は2012年で、最終公開日も2012 年2月	Apache License 2.0	1DバーコードやPDF417、DataMatrixなど多くの規格をサポートする。QRコードもサポートしているがZXingライブラリに依存し、最新版はCVS HEADのみで提供。サイトの「Last Published」が2012年で、積極的な開発は止まっている。	XML形式による設定やXSLT拡張など機能は豊富だが、公式ドキュメントが古く導入がやや難しい。	長期間更新されておらず、QRコードについてはZXingを利用するためメリットが小さい。新規プロジェクトには推奨しにくい。
+BoofCV	約1.1k stars、269 forks	Apache License 2.0	リアルタイムコンピュータビジョン全般を扱う巨大ライブラリ。QRコード生成や検出も機能の一部として提供しており、2025 年7月1日リリースのv1.2.3が最新。	機能が膨大で、QRコード生成専用ではない。依存ライブラリも多く、セットアップは重量級。	画像処理や機械学習など幅広い機能を必要とする研究・産業用途向け。QRコード生成のみの用途ではオーバースペック。
+Barbecue	更新が2007 年で停止	LGPL （推定。ライセンス文書はアクセス困難だが一般的にLGPLで配布）	1Dバーコード専用で、公式情報ではQRコードをサポートしていない。	古いSwingコンポーネントによる描画方法が中心で、現代のJava環境では扱いづらい。	QRコード生成には対応せず、古い1Dバーコード用途向け。新規案件での使用は推奨できない。
+					
+https://www.baeldung.com/java-generating-barcodes-qr-codes					
+					
+ライセンス	商用利用の可否		主な義務/特徴	利用上の注意	
+MITライセンス	許可されている		ソフトウェアを無制限に利用・コピー・改変・販売できる。唯一の条件は、コピーや派生物に元の著作権表示とライセンス文を残すこと。	コードの改変内容を公開する義務はなく、ソースを非公開のまま自社製品に組み込める。保証責任を否認する条項があるため、使用者は自己責任で利用する必要がある。	
+Apache License 2.0	許可されている		改変・配布・サブライセンスを含むほとんどの利用が可能。ソフトウェアや派生物を商用ソフトに組み込める。特許権の明示的な付与があり、権利者が特許権を主張できないようになっている。	再配布時には元の著作権表示とライセンス文の添付に加え、大きな変更を行った場合は変更点の通知が必要。改変コードの公開義務はないが、変更の有無を知らせる義務がある。	
+GNU LGPL （v2.1/v3）	許可されている		ライブラリを商用アプリケーションに組み込むことができ、修正箇所を公開する義務はライブラリ部分に限定される。改変を配布する場合、その部分は同じバージョン（または後続のバージョン）のLGPLやGPLでライセンスする必要がある。	ライブラリを動的リンクで使用するのが基本。静的リンクの場合はバイナリの再リンクを可能にするための情報提供が必要となり、手続きが煩雑になる。サブライセンスは禁止されているため、独自のライセンスに付け替えることはできない。	
+
+
+
+<dependencies>
+  <dependency>
+    <groupId>com.google.zxing</groupId>
+    <artifactId>core</artifactId>
+    <version>3.5.3</version>
+  </dependency>
+  <dependency>
+    <groupId>com.google.zxing</groupId>
+    <artifactId>javase</artifactId>
+    <version>3.5.3</version>
+  </dependency>
+</dependencies>
+
+package com.example.qr;
+
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.EncodeHintType;
+import com.google.zxing.WriterException;
+import com.google.zxing.common.BitMatrix;
+import com.google.zxing.qrcode.QRCodeWriter;
+import com.google.zxing.client.j2se.MatrixToImageWriter;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.xml.bind.DatatypeConverter;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
+
+@WebServlet("/showQrZxing")
+public class QrZxingServlet extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String url = "https://www.deal.matsui.co.jp/servlet/ITS/stock/"
+            + "StkDescList;jsessionid=6c79b9b3fc3e67eb70280930bd2e592ad6eaf023"
+            + "?dscrCDsearch=%E9%AF%B1&attrSrcKey=6c79b9b3fc3e67eb70280930bd2e592ad6eaf0231987bca4b4e5";
+
+        // ZXingのQRコード生成器を使う
+        QRCodeWriter writer = new QRCodeWriter();
+        Map<EncodeHintType, Object> hints = new HashMap<>();
+        // 文字エンコーディングをUTF-8に設定
+        hints.put(EncodeHintType.CHARACTER_SET, StandardCharsets.UTF_8.name());
+        // 誤り訂正レベルを指定（L/M/Q/H）ここではM
+        hints.put(EncodeHintType.ERROR_CORRECTION, com.google.zxing.qrcode.decoder.ErrorCorrectionLevel.M);
+
+        try {
+            // QRコードをビットマトリックスとして生成
+            BitMatrix bitMatrix = writer.encode(url, BarcodeFormat.QR_CODE, 200, 200, hints);
+
+            // ビットマトリックスからBufferedImageへ
+            BufferedImage image = MatrixToImageWriter.toBufferedImage(bitMatrix);
+
+            // PNG画像をBase64へエンコード
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            javax.imageio.ImageIO.write(image, "PNG", baos);
+            byte[] bytes = baos.toByteArray();
+            String base64 = DatatypeConverter.printBase64Binary(bytes);
+            String dataUrl = "data:image/png;base64," + base64;
+
+            request.setAttribute("qrImage", dataUrl);
+            request.getRequestDispatcher("/WEB-INF/jsp/showQrZxing.jsp").forward(request, response);
+
+        } catch (WriterException e) {
+            throw new ServletException("QRコードの生成に失敗しました", e);
+        }
+    }
+}
+
+QRCodeWriterとBitMatrixを利用してQRコードを生成します。
+
+EncodeHintTypeを通じて文字エンコーディングや誤り訂正レベルを指定できます。誤り訂正レベルを高くすると破損への耐性が増す代わりにデータ容量が減ります。
+
+生成したビットマトリックスはMatrixToImageWriterでBufferedImageに変換できます。
+
+画像をBase64エンコードし、JSPへ文字列として渡します。
+
+
+
+<%@ page contentType="text/html; charset=UTF-8" %>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ZXingによるQRコード表示</title>
+</head>
+<body>
+  <h2>QRコード（ZXing）</h2>
+  <img src="${qrImage}" alt="QR Code with ZXing" />
+  <p>
+    <a href="https://www.deal.matsui.co.jp/servlet/ITS/stock/StkDescList;jsessionid=6c79b9b3fc3e67eb70280930bd2e592ad6eaf023?dscrCDsearch=%E9%AF%B1&attrSrcKey=6c79b9b3fc3e67eb70280930bd2e592ad6eaf0231987bca4b4e5">
+      Matsui証券の銘柄情報
+    </a>
+  </p>
+</body>
+</html>
+
+
+
+
+
+package com.example.servlet;
+
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.util.Base64;
+
+import javax.imageio.ImageIO;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.WriterException;
+import com.google.zxing.client.j2se.MatrixToImageWriter;
+import com.google.zxing.common.BitMatrix;
+import com.google.zxing.qrcode.QRCodeWriter;
+
+@WebServlet("/qrcode")
+public class QRCodeGeneratorServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+    
+    // QRコードのサイズ
+    private static final int QR_CODE_SIZE = 300;
+    
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException {
+        
+        // QRコードに埋め込むURL
+        String qrData = "https://www.deal.matsui.co.jp/servlet/ITS/stock/StkDescList;jsessionid=6c79b9b3fc3e67eb70280930bd2e592ad6eaf023?dscrCDsearch=%E9%AF%B1&attrSrcKey=6c79b9b3fc3e67eb70280930bd2e592ad6eaf0231987bca4b4e5";
+        
+        try {
+            // QRコードを生成
+            String qrCodeBase64 = generateQRCodeBase64(qrData);
+            
+            // リクエスト属性にBase64エンコードされたQRコードを設定
+            request.setAttribute("qrCodeBase64", qrCodeBase64);
+            request.setAttribute("qrData", qrData);
+            
+            // JSPにフォワード
+            request.getRequestDispatcher("/qrcode.jsp").forward(request, response);
+            
+        } catch (WriterException e) {
+            response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, 
+                             "QRコードの生成に失敗しました: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * QRコードをBase64エンコードされた文字列として生成
+     * @param data QRコードに埋め込むデータ
+     * @return Base64エンコードされたQRコード画像
+     * @throws WriterException
+     * @throws IOException
+     */
+    private String generateQRCodeBase64(String data) throws WriterException, IOException {
+        QRCodeWriter qrCodeWriter = new QRCodeWriter();
+        BitMatrix bitMatrix = qrCodeWriter.encode(data, BarcodeFormat.QR_CODE, QR_CODE_SIZE, QR_CODE_SIZE);
+        
+        // BitMatrixをBufferedImageに変換
+        BufferedImage bufferedImage = MatrixToImageWriter.toBufferedImage(bitMatrix);
+        
+        // BufferedImageをBase64文字列に変換
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        ImageIO.write(bufferedImage, "PNG", baos);
+        byte[] imageBytes = baos.toByteArray();
+        
+        return Base64.getEncoder().encodeToString(imageBytes);
+    }
+}
+
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QRコード表示</title>
+    <style>
+        body {
+            font-family: 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .qr-code {
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #fff;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        .qr-code img {
+            max-width: 100%;
+            height: auto;
+        }
+        .url-info {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+        .url-text {
+            word-break: break-all;
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+        .title {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .instruction {
+            color: #666;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+        .download-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .download-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">QRコード生成結果</h1>
+        
+        <% 
+        String qrCodeBase64 = (String) request.getAttribute("qrCodeBase64");
+        String qrData = (String) request.getAttribute("qrData");
+        
+        if (qrCodeBase64 != null && !qrCodeBase64.isEmpty()) { 
+        %>
+            <div class="qr-code">
+                <img src="data:image/png;base64,<%= qrCodeBase64 %>" alt="QRコード" />
+            </div>
+            
+            <p class="instruction">
+                スマートフォンでQRコードを読み取ってください
+            </p>
+            
+            <a href="#" onclick="downloadQRCode()" class="download-btn">QRコードをダウンロード</a>
+            
+            <div class="url-info">
+                <strong>リンク先URL:</strong>
+                <p class="url-text"><%= qrData %></p>
+            </div>
+            
+        <% } else { %>
+            <div style="color: red; padding: 20px;">
+                <h2>エラー</h2>
+                <p>QRコードの生成に失敗しました。</p>
+            </div>
+        <% } %>
+        
+        <div style="margin-top: 30px;">
+            <a href="<%= request.getContextPath() %>/qrcode" style="color: #007bff; text-decoration: none;">
+                ← QRコードを再生成
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function downloadQRCode() {
+            // Base64データからBlobを作成
+            const base64Data = '<%= qrCodeBase64 %>';
+            const byteCharacters = atob(base64Data);
+            const byteNumbers = new Array(byteCharacters.length);
+            
+            for (let i = 0; i < byteCharacters.length; i++) {
+                byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            
+            const byteArray = new Uint8Array(byteNumbers);
+            const blob = new Blob([byteArray], {type: 'image/png'});
+            
+            // ダウンロードリンクを作成
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = 'qrcode.png';
+            
+            document.body.appendChild(a);
+            a.click();
+            
+            // クリーンアップ
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        }
+    </script>
+</body>
+</html>
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    
+    <groupId>com.example</groupId>
+    <artifactId>qrcode-webapp</artifactId>
+    <version>1.0.0</version>
+    <packaging>war</packaging>
+    
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <failOnMissingWebXml>false</failOnMissingWebXml>
+    </properties>
+    
+    <dependencies>
+        <!-- Servlet API -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <version>4.0.1</version>
+            <scope>provided</scope>
+        </dependency>
+        
+        <!-- JSP API -->
+        <dependency>
+            <groupId>javax.servlet.jsp</groupId>
+            <artifactId>javax.servlet.jsp-api</artifactId>
+            <version>2.3.3</version>
+            <scope>provided</scope>
+        </dependency>
+        
+        <!-- JSTL -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>jstl</artifactId>
+            <version>1.2</version>
+        </dependency>
+        
+        <!-- ZXing Core (QRコード生成ライブラリ) -->
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>core</artifactId>
+            <version>3.5.1</version>
+        </dependency>
+        
+        <!-- ZXing JavaSE (画像生成用) -->
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>javase</artifactId>
+            <version>3.5.1</version>
+        </dependency>
+    </dependencies>
+    
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <source>8</source>
+                    <target>8</target>
+                    <encoding>UTF-8</encoding>
+                </configuration>
+            </plugin>
+            
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.2.3</version>
+                <configuration>
+                    <webXml>false</webXml>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+         http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <display-name>QRCode Generator Web Application</display-name>
+    
+    <!-- アプリケーションの説明 -->
+    <description>
+        QRコード生成Webアプリケーション
+    </description>
+    
+    <!-- ウェルカムファイル -->
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+    
+    <!-- エラーページの設定 -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+    
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+    
+    <!-- セッションタイムアウト（30分） -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+    
+    <!-- 文字エンコーディングフィルター -->
+    <filter>
+        <filter-name>CharacterEncodingFilter</filter-name>
+        <filter-class>com.example.filter.CharacterEncodingFilter</filter-class>
+        <init-param>
+            <param-name>encoding</param-name>
+            <param-value>UTF-8</param-value>
+        </init-param>
+    </filter>
+    
+    <filter-mapping>
+        <filter-name>CharacterEncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    
+</web-app>
